@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}TAELUM{% endblock %} | Smart Business. Greater Growth.</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+{% if current_user %}
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">T</span><span>TAELUM<span class="dot">.</span><small>SMART BUSINESS MANAGER</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <nav>
+      <a class="{{ 'active' if request.endpoint == 'dashboard' else '' }}" href="{{ url_for('dashboard') }}">▦ <span>Dashboard</span></a>
+      <a class="{{ 'active' if request.endpoint == 'products' else '' }}" href="{{ url_for('products') }}">▣ <span>Products</span></a>
+      <a class="{{ 'active' if request.endpoint == 'purchases' else '' }}" href="{{ url_for('purchases') }}">↙ <span>Purchases</span></a>
+      <a class="{{ 'active' if request.endpoint == 'sales' else '' }}" href="{{ url_for('sales') }}">↗ <span>Sales</span></a>
+      <a class="{{ 'active' if request.endpoint == 'inventory' else '' }}" href="{{ url_for('inventory') }}">▤ <span>Inventory</span></a>
+      <a class="{{ 'active' if request.endpoint == 'reports' else '' }}" href="{{ url_for('reports') }}">◫ <span>Reports</span></a>
+      <a class="{{ 'active' if request.endpoint == 'settings' else '' }}" href="{{ url_for('settings') }}">⚙ <span>Settings</span></a>
+    </nav>
+    <div class="sidebar-bottom"><div class="user-chip"><span class="avatar">{{ current_user[0]|upper }}</span><span>{{ current_user }}<small>Business account</small></span></div><a class="logout" href="{{ url_for('logout') }}">↪ Sign out</a></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button><div><span class="eyebrow">BUSINESS OVERVIEW</span><strong>Welcome back, {{ current_user }}</strong></div><span class="top-date">{{ today if today else '' }}</span></header>
+    {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+    <section class="page-content">{% block content %}{% endblock %}</section>
+    <footer>TAELUM <span>·</span> Dream · Plan · Profit</footer>
+  </main>
+</div>
+{% else %}
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+{% block auth_content %}{% endblock %}
+{% endif %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body></html>

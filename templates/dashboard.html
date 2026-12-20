@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="welcome-row">
+  <div>
+    <p class="eyebrow">BUSINESS OVERVIEW / TODAY</p>
+    <h1>Welcome back! <span class="wave">✦</span></h1>
+    <p class="muted">Let's grow your business together today.</p>
+  </div>
+  <select class="date-select" aria-label="Report period">
+    <option>Last 30 Days</option><option>Last 7 Days</option><option>Today</option>
+  </select>
+</section>
+
+<section class="metric-grid">
+  <article class="metric-card blue-card">
+    <div class="metric-icon">▣</div><p>Total Investment</p><h2>₹0.00</h2><small class="cyan">Purchase costs</small>
+  </article>
+  <article class="metric-card blue-card">
+    <div class="metric-icon">🛒</div><p>Total Revenue</p><h2>₹0.00</h2><small class="cyan">Sales revenue</small>
+  </article>
+  <article class="metric-card profit-card">
+    <div class="metric-icon">▥</div><p>Net Profit</p><h2>₹0.00</h2><small class="lime">↑ Profit</small>
+  </article>
+  <article class="metric-card loss-card">
+    <div class="metric-icon">↕</div><p>Total Loss</p><h2>₹0.00</h2><small class="red">↓ Loss</small>
+  </article>
+</section>
+
+<section class="content-grid">
+  <article class="panel sales-panel">
+    <div class="panel-heading"><h3>▥ &nbsp;Sales Performance</h3><span class="pill positive">↑ 0.0%</span></div>
+    <div class="chart-wrap"><canvas id="salesChart"></canvas></div>
+  </article>
+  <article class="panel profit-panel">
+    <div class="panel-heading"><h3>✿ &nbsp;Profit vs Loss</h3></div>
+    <div class="donut-area">
+      <div class="donut"><div><strong>—</strong><small>Profit</small></div></div>
+      <div class="legend"><span><i class="dot lime-dot"></i>Profit</span><span><i class="dot red-dot"></i>Loss</span></div>
+    </div>
+  </article>
+  <article class="panel products-panel">
+    <div class="panel-heading"><h3>🏆 &nbsp;Top Products</h3><a href="#">View all →</a></div>
+    <div class="empty-state">Your best-performing products will appear here.</div>
+  </article>
+</section>
+
+<section class="bottom-grid">
+  <article class="panel transactions-panel">
+    <div class="panel-heading"><h3>▤ &nbsp;Recent Transactions</h3><a href="#">View all →</a></div>
+    <div class="table-scroll">
+      <table><thead><tr><th>Product</th><th>Type</th><th>Amount</th><th>Date</th></tr></thead>
+      <tbody><tr><td colspan="4" class="empty-cell">No transactions yet. Add your first purchase or sale.</td></tr></tbody></table>
+    </div>
+  </article>
+  <article class="panel actions-panel">
+    <div class="panel-heading"><h3>⚡ &nbsp;Quick Actions</h3></div>
+    <div class="action-grid">
+      <a class="action-button" href="#">＋ Add Purchase</a>
+      <a class="action-button" href="#">＋ Record Sale</a>
+      <a class="action-button download-action" href="#">⇩ Download Report</a>
+      <a class="action-button" href="#">▤ View Inventory</a>
+      <a class="action-button" href="#">▥ Check P&amp;L</a>
+      <a class="action-button" href="#">⚙ Settings</a>
+    </div>
+  </article>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+const chartCanvas = document.getElementById("salesChart");
+if (chartCanvas) {
+  new Chart(chartCanvas, {
+    type: "line",
+    data: {
+      labels: ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      datasets: [{
+        label: "Sales",
+        data: [0, 0, 0, 0, 0, 0],
+        borderColor: "#C7F536",
+        backgroundColor: "rgba(199,245,54,.12)",
+        fill: true,
+        tension: .4,
+        pointBackgroundColor: "#C7F536",
+        pointRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { color: "rgba(166,173,184,.12)" }, ticks: { color: "#D9E0E8" } },
+        y: { beginAtZero: true, grid: { color: "rgba(166,173,184,.12)" }, ticks: { color: "#D9E0E8" } }
+      }
+    }
+  });
+}
+</script>
+{% endblock %}

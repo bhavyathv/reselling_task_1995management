@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">PREFERENCES</span><h1>Settings</h1><p>Manage your TAELUM account.</p></div></div>
+<div class="panel form-panel"><div class="panel-head"><div><h2>Account details</h2><p>Your signed-in business account.</p></div></div>
+<div class="form-grid"><label>Username<input value="{{ account.username }}" readonly></label><label>Database<input value="MySQL · taelum_db" readonly></label></div></div>
+<div class="panel form-panel"><div class="panel-head"><div><h2>Change password</h2><p>Use at least 6 characters for your new password.</p></div></div>
+<form method="post" class="form-grid"><label>Current password<input type="password" name="current_password" autocomplete="current-password" required></label><label>New password<input type="password" name="new_password" minlength="6" autocomplete="new-password" required></label><label>Confirm new password<input type="password" name="confirm_password" minlength="6" autocomplete="new-password" required></label><div class="form-actions"><button class="btn primary" type="submit">Update password</button></div></form></div>
+{% endblock %}
